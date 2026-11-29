@@ -1,0 +1,405 @@
+[gd_scene format=3 uid="uid://cdb1mbpjbwqm8"]
+
+[ext_resource type="Script" uid="uid://cpovhmsm08jv0" path="res://script/player.gd" id="1_rhr3r"]
+[ext_resource type="Texture2D" uid="uid://b5frrwkq7emgm" path="res://assets/placeholder/r-leg.png" id="2_t53lx"]
+[ext_resource type="Texture2D" uid="uid://cv8blkhc7erv0" path="res://assets/placeholder/l-leg.png" id="3_yi2kj"]
+[ext_resource type="Texture2D" uid="uid://f5gt43n8sabn" path="res://assets/placeholder/r-arm.png" id="4_cibgq"]
+[ext_resource type="Texture2D" uid="uid://6bre1dktaes6" path="res://assets/placeholder/main body.png" id="5_mfdas"]
+[ext_resource type="Texture2D" uid="uid://cmsm1qysq3525" path="res://assets/placeholder/l-arm.png" id="6_8nwgm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kiycs"]
+radius = 42.0
+height = 216.0
+
+[sub_resource type="Animation" id="Animation_7pl6r"]
+length = 5.6
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("leg_front/LLeg:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("leg_back/RLeg:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("body/arm_back/RArm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.17453292, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("body/arm_front/LArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.17453292, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("body:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.17453292, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("body:position:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-68, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("body/arm_back/RArm:position:x")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(16, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("body/arm_back/RArm:position:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-115, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("body/arm_front/LArm:position:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-27.205557, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("body/arm_front/LArm:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-117.255554, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_x5gf8"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("body/arm_front/LArm:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("body/arm_back/RArm:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("body:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.083333336, 0, 0, 0, 0, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("body:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-66, -0.25, 0, 0.25, 0, -62, -0.083333336, -0.6666667, 0, 0, -66, -0.083333336, 0.6666667, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("body:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("leg_front/LLeg:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("leg_back/RLeg:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("body/arm_back/RArm:position:x")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(16, -0.25, 0, 0.25, 0, 16, -0.083333336, 0, 0, 0, 16, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("body/arm_back/RArm:position:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(-115, -0.25, 0, 0.25, 0, -112, -0.083333336, -0.5, 0, 0, -115, -0.083333336, 0.5, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("body/arm_front/LArm:position:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(-27.205557, -0.25, 0, 0.25, 0, -27.206, -0.083333336, 7.3750816e-05, 0, 0, -27.206, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("body/arm_front/LArm:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(-117.255554, -0.25, 0, 0.25, 0, -114, -0.083333336, -0.5425924, 0, 0, -117, -0.083333336, 0.5, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+
+[sub_resource type="Animation" id="Animation_42hdn"]
+resource_name = "walk"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("leg_front/LLeg:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(0.5235988, 0, 0, 0.083333336, -0.15998852, -0.43633232, 0, 0, 0.083333336, 0.14544411, 0.5235988, -0.083333336, -0.15998852, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("leg_back/RLeg:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-0.43633232, 0, 0, 0.083333336, 0.14544411, 0.43633232, -0.083333336, -0.072722055, 0, 0, -0.43633232, -0.083333336, 0.14544411, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("body/arm_back/RArm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(0.2617994, 0, 0, 0.083333336, -0.072722055, -0.34906584, -0.083333336, 0.0072722062, 0.083333336, -0.0072722062, 0.2617994, -0.083333336, -0.10181087, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("body/arm_front/LArm:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-0.29670596, 0, 0, 0.083333336, 0, 0.29670596, -0.083333336, -0.049450994, 0.083333336, 0.049450994, -0.29670596, -0.083333336, 0.09890199, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("body:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(-0.12217305, 0, 0, 0.083333336, 0.03490659, 0, -0.083333336, 0, 0.083333336, 0, -0.12217305, -0.083333336, 0.03490659, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("body:position:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.083333336, 0, 0.083333336, 0, 0, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(-68, -0.25, 0, 0.25, 0, -60, -0.083333336, 0, 0.083333336, 0, -68, -0.083333336, 0.8333334, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_el37e"]
+_data = {
+&"RESET": SubResource("Animation_7pl6r"),
+&"idle": SubResource("Animation_x5gf8"),
+&"walk": SubResource("Animation_42hdn")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=228645698]
+position = Vector2(1, 7)
+script = ExtResource("1_rhr3r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1933359943]
+position = Vector2(-5, -116)
+shape = SubResource("CapsuleShape2D_kiycs")
+
+[node name="visual" type="Node2D" parent="." unique_id=609963109]
+
+[node name="leg_back" type="Node2D" parent="visual" unique_id=480332207]
+
+[node name="RLeg" type="Sprite2D" parent="visual/leg_back" unique_id=428209301]
+position = Vector2(11, -57)
+texture = ExtResource("2_t53lx")
+offset = Vector2(0, 20)
+
+[node name="leg_front" type="Node2D" parent="visual" unique_id=731617140]
+
+[node name="LLeg" type="Sprite2D" parent="visual/leg_front" unique_id=882295470]
+position = Vector2(-21, -59)
+texture = ExtResource("3_yi2kj")
+offset = Vector2(0, 20)
+
+[node name="body" type="Node2D" parent="visual" unique_id=286078972]
+position = Vector2(0, -68)
+rotation = -0.17453292
+
+[node name="arm_back" type="Node2D" parent="visual/body" unique_id=1750978163]
+position = Vector2(0, 66.23001)
+
+[node name="RArm" type="Sprite2D" parent="visual/body/arm_back" unique_id=1123440609]
+position = Vector2(16, -115)
+rotation = -0.17453292
+texture = ExtResource("4_cibgq")
+offset = Vector2(8, 24)
+
+[node name="Body" type="Sprite2D" parent="visual/body" unique_id=1780191979]
+position = Vector2(-7, -1.769989)
+texture = ExtResource("5_mfdas")
+offset = Vector2(12.075, -77.73)
+
+[node name="arm_front" type="Node2D" parent="visual/body" unique_id=540387649]
+position = Vector2(0, 66.23001)
+
+[node name="LArm" type="Sprite2D" parent="visual/body/arm_front" unique_id=1698848344]
+position = Vector2(-27.205557, -117.255554)
+rotation = 0.17453292
+texture = ExtResource("6_8nwgm")
+offset = Vector2(-8.465, 24)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="visual" unique_id=423586744]
+libraries/ = SubResource("AnimationLibrary_el37e")
