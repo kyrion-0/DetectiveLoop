@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bdlbwf60c628d"]
+
+[ext_resource type="Texture2D" uid="uid://be88w8mnue34h" path="res://assets/placeholder/box.png" id="1_p0fon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4ek5"]
+size = Vector2(148, 149)
+
+[node name="Node2D" type="Node2D" unique_id=464336904]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=847190824]
+position = Vector2(-1, -74.5)
+shape = SubResource("RectangleShape2D_s4ek5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1433410897]
+position = Vector2(-2, -73)
+texture = ExtResource("1_p0fon")
