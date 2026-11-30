@@ -11,6 +11,9 @@
 radius = 42.0
 height = 216.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_kiycs"]
+radius = 131.01526
+
 [sub_resource type="Animation" id="Animation_7pl6r"]
 length = 5.6
 tracks/0/type = "bezier"
@@ -261,6 +264,9 @@ tracks/10/keys = {
 "times": PackedFloat32Array(0, 0.5, 1)
 }
 
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "pickup_walk"
+
 [sub_resource type="Animation" id="Animation_42hdn"]
 resource_name = "walk"
 loop_mode = 1
@@ -347,6 +353,7 @@ tracks/6/keys = {
 _data = {
 &"RESET": SubResource("Animation_7pl6r"),
 &"idle": SubResource("Animation_x5gf8"),
+&"pickup_walk": SubResource("Animation_tuyoq"),
 &"walk": SubResource("Animation_42hdn")
 }
 
@@ -357,6 +364,12 @@ script = ExtResource("1_rhr3r")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1933359943]
 position = Vector2(-5, -116)
 shape = SubResource("CapsuleShape2D_kiycs")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=386425644]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=442092142]
+position = Vector2(0, -118)
+shape = SubResource("CircleShape2D_kiycs")
 
 [node name="visual" type="Node2D" parent="." unique_id=609963109]
 
@@ -391,6 +404,11 @@ offset = Vector2(8, 24)
 position = Vector2(-7, -1.769989)
 texture = ExtResource("5_mfdas")
 offset = Vector2(12.075, -77.73)
+
+[node name="HoldPoint" type="Marker2D" parent="visual/body" unique_id=1402044773]
+position = Vector2(23.573498, -24.275305)
+rotation = 0.17453292
+scale = Vector2(1.0000001, 1.0000001)
 
 [node name="arm_front" type="Node2D" parent="visual/body" unique_id=540387649]
 position = Vector2(0, 66.23001)
