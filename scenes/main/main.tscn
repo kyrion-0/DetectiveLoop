@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scenes/main/reconstruction_controller.gd" id="2_controller"]
+[ext_resource type="PackedScene" path="res://scenes/stages/stage_01.tscn" id="3_stage_01"]
+[ext_resource type="PackedScene" path="res://scenes/stages/stage_02.tscn" id="4_stage_02"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inspect/inspect_panel.tscn" id="6_inspect"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quiz/quiz_dialog.tscn" id="7_quiz"]
+[ext_resource type="PackedScene" path="res://scenes/ui/challenge/learning_challenge.tscn" id="8_challenge"]
+[ext_resource type="PackedScene" path="res://scenes/ui/common/toast.tscn" id="9_toast"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/title_screen.tscn" id="10_title"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/end_screen.tscn" id="11_end"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+stages = Array[PackedScene]([ExtResource("3_stage_01"), ExtResource("4_stage_02")])
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="ReconstructionController" type="Node" parent="." node_paths=PackedStringArray("main", "inspect_panel", "hud")]
+script = ExtResource("2_controller")
+main = NodePath("..")
+inspect_panel = NodePath("../UI/InspectPanel")
+hud = NodePath("../UI/HUD")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUD" parent="UI" instance=ExtResource("5_hud")]
+visible = false
+
+[node name="InspectPanel" parent="UI" instance=ExtResource("6_inspect")]
+visible = false
+
+[node name="QuizDialog" parent="UI" instance=ExtResource("7_quiz")]
+visible = false
+
+[node name="LearningChallenge" parent="UI" instance=ExtResource("8_challenge")]
+visible = false
+
+[node name="TitleScreen" parent="UI" instance=ExtResource("10_title")]
+
+[node name="EndScreen" parent="UI" instance=ExtResource("11_end")]
+visible = false
+
+[node name="Toast" parent="UI" instance=ExtResource("9_toast")]

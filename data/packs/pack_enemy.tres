@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BehaviorPackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/behavior_pack_data.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/resources/question_data.gd" id="2_question"]
+[ext_resource type="Script" path="res://scripts/resources/block_data.gd" id="3_block"]
+[ext_resource type="Resource" path="res://data/blocks/patrol.tres" id="10_patrol"]
+[ext_resource type="Resource" path="res://data/blocks/turn_at_wall.tres" id="11_turn_at_wall"]
+[ext_resource type="Resource" path="res://data/blocks/hurtbox.tres" id="12_hurtbox"]
+
+[sub_resource type="Resource" id="Resource_question"]
+script = ExtResource("2_question")
+prompt = "An enemy keeps walking into walls. Which pack holds the rule \"IF you hit a wall THEN turn around\"?"
+choices = PackedStringArray("Logic", "Physics", "String", "Map")
+correct_index = 0
+hint = "A rule with IF / THEN is Logic. Movement makes the enemy walk; Logic decides when it changes direction."
+
+[resource]
+script = ExtResource("1_pack")
+id = &"pack_enemy"
+title = "Enemy Pack"
+blocks = Array[ExtResource("3_block")]([ExtResource("10_patrol"), ExtResource("11_turn_at_wall"), ExtResource("12_hurtbox")])
+copies_per_block = 1
+question = SubResource("Resource_question")

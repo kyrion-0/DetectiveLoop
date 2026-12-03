@@ -1,0 +1,311 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/behaviors/move_behavior.gd" id="2_move"]
+[ext_resource type="Script" path="res://scripts/behaviors/jump_behavior.gd" id="3_jump"]
+[ext_resource type="Script" path="res://scripts/behaviors/gravity_behavior.gd" id="4_gravity"]
+[ext_resource type="Script" path="res://scripts/behaviors/collision_behavior.gd" id="5_collision"]
+[ext_resource type="Script" path="res://scripts/components/inspectable.gd" id="6_inspectable"]
+[ext_resource type="Script" path="res://scripts/components/behavior_slot.gd" id="7_slot"]
+[ext_resource type="Resource" path="res://data/blocks/input_read.tres" id="8_input_read"]
+[ext_resource type="Resource" path="res://data/blocks/jump.tres" id="9_jump"]
+[ext_resource type="Resource" path="res://data/blocks/gravity.tres" id="10_gravity"]
+[ext_resource type="Resource" path="res://data/blocks/collision.tres" id="11_collision"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholder/player/leg_right.png" id="12_leg_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholder/player/leg_left.png" id="13_leg_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholder/player/arm_right.png" id="14_arm_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholder/player/body.png" id="15_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/placeholder/player/arm_left.png" id="16_arm_l"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 16.0
+height = 74.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inspect"]
+size = Vector2(48, 84)
+
+[sub_resource type="Animation" id="Animation_RESET"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LegBack:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LegFront:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/ArmBack:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/ArmFront:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -68)]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -68), Vector2(0, -73), Vector2(0, -68)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LegBack:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LegFront:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_walk"]
+resource_name = "walk"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LegBack:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.45, -0.45, 0.45]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LegFront:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.45, 0.45, -0.45]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/ArmBack:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.35, 0.35, -0.35]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/ArmFront:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.35, -0.35, 0.35]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -68), Vector2(0, -74), Vector2(0, -68), Vector2(0, -74), Vector2(0, -68)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"idle": SubResource("Animation_idle"),
+&"walk": SubResource("Animation_walk")
+}
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 6.0
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -37)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.32, 0.32)
+
+[node name="LegBack" type="Sprite2D" parent="Visual"]
+position = Vector2(11, -57)
+texture = ExtResource("12_leg_r")
+offset = Vector2(0, 20)
+
+[node name="LegFront" type="Sprite2D" parent="Visual"]
+position = Vector2(-21, -59)
+texture = ExtResource("13_leg_l")
+offset = Vector2(0, 20)
+
+[node name="Body" type="Node2D" parent="Visual"]
+position = Vector2(0, -68)
+
+[node name="ArmBack" type="Sprite2D" parent="Visual/Body"]
+position = Vector2(16, -49)
+texture = ExtResource("14_arm_r")
+offset = Vector2(8, 24)
+
+[node name="Torso" type="Sprite2D" parent="Visual/Body"]
+position = Vector2(-7, -2)
+texture = ExtResource("15_body")
+offset = Vector2(12, -78)
+
+[node name="ArmFront" type="Sprite2D" parent="Visual/Body"]
+position = Vector2(-27, -51)
+texture = ExtResource("16_arm_l")
+offset = Vector2(-8, 24)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
+libraries/ = SubResource("AnimationLibrary_player")
+autoplay = &"idle"
+
+[node name="Behaviors" type="Node" parent="."]
+
+[node name="Move" type="Node" parent="Behaviors"]
+script = ExtResource("2_move")
+block = ExtResource("8_input_read")
+
+[node name="Jump" type="Node" parent="Behaviors"]
+script = ExtResource("3_jump")
+block = ExtResource("9_jump")
+
+[node name="Gravity" type="Node" parent="Behaviors"]
+script = ExtResource("4_gravity")
+block = ExtResource("10_gravity")
+
+[node name="Collision" type="Node" parent="Behaviors"]
+script = ExtResource("5_collision")
+block = ExtResource("11_collision")
+
+[node name="Inspectable" type="Area2D" parent="." node_paths=PackedStringArray("visual", "badge")]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_inspectable")
+display_name = "Player"
+description = "The hero of this broken game. Its body exists, but none of its behaviors were ever written."
+visual = NodePath("../Visual")
+badge = NodePath("Badge")
+pick_priority = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Inspectable"]
+position = Vector2(0, -42)
+shape = SubResource("RectangleShape2D_inspect")
+
+[node name="Badge" type="Label" parent="Inspectable"]
+offset_left = -8.0
+offset_top = -114.0
+offset_right = 8.0
+offset_bottom = -80.0
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+
+[node name="Slots" type="Node" parent="Inspectable"]
+
+[node name="MovementSlot" type="Node" parent="Inspectable/Slots" node_paths=PackedStringArray("behavior")]
+script = ExtResource("7_slot")
+slot_label = "Movement"
+behavior = NodePath("../../../Behaviors/Move")
+
+[node name="JumpSlot" type="Node" parent="Inspectable/Slots" node_paths=PackedStringArray("behavior")]
+script = ExtResource("7_slot")
+slot_label = "Movement (Air)"
+behavior = NodePath("../../../Behaviors/Jump")
+
+[node name="PhysicsSlot" type="Node" parent="Inspectable/Slots" node_paths=PackedStringArray("behavior")]
+script = ExtResource("7_slot")
+slot_label = "Physics"
+behavior = NodePath("../../../Behaviors/Gravity")
+
+[node name="CollisionSlot" type="Node" parent="Inspectable/Slots" node_paths=PackedStringArray("behavior")]
+script = ExtResource("7_slot")
+slot_label = "Collision"
+behavior = NodePath("../../../Behaviors/Collision")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BehaviorPackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/behavior_pack_data.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/resources/question_data.gd" id="2_question"]
+[ext_resource type="Script" path="res://scripts/resources/block_data.gd" id="3_block"]
+[ext_resource type="Resource" path="res://data/blocks/scene_ending.tres" id="10_scene_ending"]
+
+[sub_resource type="Resource" id="Resource_question"]
+script = ExtResource("2_question")
+prompt = "The last door knows WHEN to work, but not WHERE to send you. The destination is just a name written as text. Which pack is it?"
+choices = PackedStringArray("Logic", "Interaction", "String", "Physics")
+correct_index = 2
+hint = "String blocks hold text. A scene name like \"ending\" is text, so it is a String."
+
+[resource]
+script = ExtResource("1_pack")
+id = &"pack_ending"
+title = "Ending Pack"
+blocks = Array[ExtResource("3_block")]([ExtResource("10_scene_ending")])
+copies_per_block = 1
+question = SubResource("Resource_question")

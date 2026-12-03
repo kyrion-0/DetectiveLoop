@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/block_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"collision"
+display_name = "Collision()"
+category = 2
+description = "Makes the object solid, so it can stand on, bump into, or hold up other objects."

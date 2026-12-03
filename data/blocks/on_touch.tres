@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/block_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"on_touch"
+display_name = "On_Touch()"
+category = 3
+description = "Runs the object's action WHEN the Player touches it."

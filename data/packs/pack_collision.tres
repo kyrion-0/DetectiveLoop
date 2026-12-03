@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BehaviorPackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/behavior_pack_data.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/resources/question_data.gd" id="2_question"]
+[ext_resource type="Script" path="res://scripts/resources/block_data.gd" id="3_block"]
+[ext_resource type="Resource" path="res://data/blocks/collision.tres" id="10_collision"]
+[ext_resource type="PackedScene" path="res://scenes/challenges/sandbox_collision.tscn" id="4_challenge"]
+
+[sub_resource type="Resource" id="Resource_question"]
+script = ExtResource("2_question")
+prompt = "The Player and the floor pass through each other like ghosts. Which pack should we use?"
+choices = PackedStringArray("Logic", "Collision", "Movement", "String")
+correct_index = 1
+hint = "Collision blocks make things solid. Without them, objects overlap instead of touching. Make the falling dummy land on the floor."
+
+[resource]
+script = ExtResource("1_pack")
+id = &"pack_collision"
+title = "Collision Pack"
+blocks = Array[ExtResource("3_block")]([ExtResource("10_collision")])
+copies_per_block = 2
+question = SubResource("Resource_question")
+challenge_scene = ExtResource("4_challenge")

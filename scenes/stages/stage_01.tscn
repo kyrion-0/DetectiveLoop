@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/stage.gd" id="1_stage"]
+[ext_resource type="Script" path="res://scripts/behaviors/camera_follow_behavior.gd" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/components/inspectable.gd" id="3_inspectable"]
+[ext_resource type="Script" path="res://scripts/components/behavior_slot.gd" id="4_slot"]
+[ext_resource type="Resource" path="res://data/blocks/camera_follow.tres" id="5_camera_block"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://scenes/entities/platform/platform.tscn" id="7_platform"]
+[ext_resource type="PackedScene" path="res://scenes/objects/pack_pickup/pack_pickup.tscn" id="8_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint/checkpoint.tscn" id="9_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/objects/scene_exit/scene_exit.tscn" id="10_exit"]
+[ext_resource type="PackedScene" path="res://scenes/objects/kill_zone/kill_zone.tscn" id="11_kill"]
+[ext_resource type="Resource" path="res://data/packs/pack_movement.tres" id="20_pack_movement"]
+[ext_resource type="Resource" path="res://data/packs/pack_collision.tres" id="21_pack_collision"]
+[ext_resource type="Resource" path="res://data/packs/pack_physics.tres" id="22_pack_physics"]
+[ext_resource type="Resource" path="res://data/packs/pack_map.tres" id="23_pack_map"]
+[ext_resource type="Resource" path="res://data/packs/pack_exit.tres" id="24_pack_exit"]
+
+[node name="Stage01" type="Node2D" node_paths=PackedStringArray("player", "stage_inspectable")]
+script = ExtResource("1_stage")
+stage_title = "Stage 01 - Boot Sector"
+player = NodePath("Entities/Player")
+stage_inspectable = NodePath("StageInspectable")
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 3380.0
+offset_bottom = 2000.0
+mouse_filter = 2
+color = Color(0.11, 0.13, 0.17, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+limit_left = 0
+limit_top = 0
+limit_right = 2380
+limit_bottom = 720
+
+[node name="Behaviors" type="Node" parent="."]
+
+[node name="CameraFollow" type="Node" parent="Behaviors" node_paths=PackedStringArray("camera", "target")]
+script = ExtResource("2_camera")
+block = ExtResource("5_camera_block")
+installed = false
+camera = NodePath("../../Camera2D")
+target = NodePath("../../Entities/Player")
+
+[node name="StageInspectable" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_inspectable")
+display_name = "Stage 01 - Boot Sector"
+kind = "Stage"
+description = "The stage itself. Right-click empty space to inspect it."
+is_stage_fallback = true
+pick_priority = -10
+
+[node name="Slots" type="Node" parent="StageInspectable"]
+
+[node name="CameraSlot" type="Node" parent="StageInspectable/Slots" node_paths=PackedStringArray("behavior")]
+script = ExtResource("4_slot")
+slot_label = "Camera"
+behavior = NodePath("../../../Behaviors/CameraFollow")
+allow_undo = false
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="WallLeft" parent="Level" instance=ExtResource("7_platform")]
+position = Vector2(-40, -200)
+size = Vector2(40, 920)
+color = Color(0.25, 0.27, 0.31, 1)
+display_name = "Wall"
+
+[node name="GroundStart" parent="Level" instance=ExtResource("7_platform")]
+position = Vector2(0, 560)
+size = Vector2(1100, 160)
+color = Color(0.42, 0.45, 0.5, 1)
+display_name = "Ground"
+
+[node name="BrokenBridge" parent="Level" instance=ExtResource("7_platform")]
+position = Vector2(1100, 560)
+size = Vector2(280, 32)
+color = Color(0.55, 0.5, 0.35, 1)
+display_name = "Bridge"
+collision_installed = false
+allow_undo = true
+
+[node name="GroundEnd" parent="Level" instance=ExtResource("7_platform")]
+position = Vector2(1380, 560)
+size = Vector2(1000, 160)
+color = Color(0.42, 0.45, 0.5, 1)
+display_name = "Ground"
+
+[node name="StepLow" parent="Level" instance=ExtResource("7_platform")]
+position = Vector2(1700, 470)
+size = Vector2(160, 24)
+color = Color(0.42, 0.45, 0.5, 1)
+display_name = "Step"
+
+[node name="StepHigh" parent="Level" instance=ExtResource("7_platform")]
+position = Vector2(1900, 380)
+size = Vector2(180, 24)
+color = Color(0.42, 0.45, 0.5, 1)
+display_name = "Step"
+
+[node name="WallRight" parent="Level" instance=ExtResource("7_platform")]
+position = Vector2(2380, -200)
+size = Vector2(40, 920)
+color = Color(0.25, 0.27, 0.31, 1)
+display_name = "Wall"
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="Player" parent="Entities" instance=ExtResource("6_player")]
+position = Vector2(150, 500)
+
+[node name="Objects" type="Node2D" parent="."]
+
+[node name="PackMovement" parent="Objects" instance=ExtResource("8_pickup")]
+position = Vector2(150, 470)
+pack = ExtResource("20_pack_movement")
+
+[node name="PackCollision" parent="Objects" instance=ExtResource("8_pickup")]
+position = Vector2(420, 470)
+pack = ExtResource("21_pack_collision")
+
+[node name="PackPhysics" parent="Objects" instance=ExtResource("8_pickup")]
+position = Vector2(700, 470)
+pack = ExtResource("22_pack_physics")
+
+[node name="PackMap" parent="Objects" instance=ExtResource("8_pickup")]
+position = Vector2(980, 470)
+pack = ExtResource("23_pack_map")
+
+[node name="Checkpoint" parent="Objects" instance=ExtResource("9_checkpoint")]
+position = Vector2(1480, 560)
+
+[node name="PackExit" parent="Objects" instance=ExtResource("8_pickup")]
+position = Vector2(1990, 340)
+pack = ExtResource("24_pack_exit")
+
+[node name="SceneExit" parent="Objects" instance=ExtResource("10_exit")]
+position = Vector2(2300, 560)
+
+[node name="KillZone" parent="." instance=ExtResource("11_kill")]
+position = Vector2(0, 900)

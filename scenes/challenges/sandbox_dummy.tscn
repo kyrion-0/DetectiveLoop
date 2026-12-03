@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/challenges/sandbox_dummy.gd" id="1_dummy"]
+[ext_resource type="Script" path="res://scripts/behaviors/move_behavior.gd" id="2_move"]
+[ext_resource type="Script" path="res://scripts/behaviors/gravity_behavior.gd" id="3_gravity"]
+[ext_resource type="Script" path="res://scripts/behaviors/collision_behavior.gd" id="4_collision"]
+[ext_resource type="Resource" path="res://data/blocks/input_read.tres" id="5_input_read"]
+[ext_resource type="Resource" path="res://data/blocks/gravity.tres" id="6_gravity"]
+[ext_resource type="Resource" path="res://data/blocks/collision.tres" id="7_collision"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
+size = Vector2(26, 40)
+
+[node name="Dummy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_dummy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_dummy")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visual"]
+offset_left = -13.0
+offset_top = -40.0
+offset_right = 13.0
+mouse_filter = 2
+color = Color(0.4, 0.75, 0.85, 1)
+
+[node name="Eye" type="ColorRect" parent="Visual"]
+offset_left = 3.0
+offset_top = -33.0
+offset_right = 9.0
+offset_bottom = -27.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.14, 1)
+
+[node name="Behaviors" type="Node" parent="."]
+
+[node name="Move" type="Node" parent="Behaviors"]
+script = ExtResource("2_move")
+block = ExtResource("5_input_read")
+speed = 140.0
+
+[node name="Gravity" type="Node" parent="Behaviors"]
+script = ExtResource("3_gravity")
+block = ExtResource("6_gravity")
+
+[node name="Collision" type="Node" parent="Behaviors" node_paths=PackedStringArray("ghost_visual")]
+script = ExtResource("4_collision")
+block = ExtResource("7_collision")
+ghost_visual = NodePath("../../Visual")

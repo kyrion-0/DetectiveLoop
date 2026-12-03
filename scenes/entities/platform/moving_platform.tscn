@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/platform/platform.gd" id="1_platform"]
+[ext_resource type="Script" path="res://scripts/behaviors/collision_behavior.gd" id="2_collision"]
+[ext_resource type="Script" path="res://scripts/components/inspectable.gd" id="3_inspectable"]
+[ext_resource type="Script" path="res://scripts/components/behavior_slot.gd" id="4_slot"]
+[ext_resource type="Resource" path="res://data/blocks/collision.tres" id="5_collision"]
+[ext_resource type="Script" path="res://scripts/behaviors/oscillate_behavior.gd" id="6_oscillate"]
+[ext_resource type="Resource" path="res://data/blocks/oscillate.tres" id="7_oscillate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(256, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inspect"]
+size = Vector2(256, 32)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("1_platform")
+size = Vector2(140, 24)
+color = Color(0.36, 0.5, 0.56, 1)
+display_name = "Moving Platform"
+
+[node name="Visual" type="ColorRect" parent="."]
+offset_right = 256.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.42, 0.45, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(128, 16)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Behaviors" type="Node" parent="."]
+
+[node name="Collision" type="Node" parent="Behaviors" node_paths=PackedStringArray("ghost_visual")]
+script = ExtResource("2_collision")
+block = ExtResource("5_collision")
+toggle_layer = true
+toggle_mask = false
+ghost_visual = NodePath("../../Visual")
+
+[node name="Oscillate" type="Node" parent="Behaviors"]
+script = ExtResource("6_oscillate")
+block = ExtResource("7_oscillate")
+
+[node name="Inspectable" type="Area2D" parent="." node_paths=PackedStringArray("visual", "badge")]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_inspectable")
+display_name = "Platform"
+description = "A platform meant to carry the Player across a gap. It can't move yet."
+visual = NodePath("../Visual")
+badge = NodePath("Badge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Inspectable"]
+position = Vector2(128, 16)
+shape = SubResource("RectangleShape2D_inspect")
+
+[node name="Badge" type="Label" parent="Inspectable"]
+offset_left = 120.0
+offset_top = -34.0
+offset_right = 136.0
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+
+[node name="Slots" type="Node" parent="Inspectable"]
+
+[node name="CollisionSlot" type="Node" parent="Inspectable/Slots" node_paths=PackedStringArray("behavior")]
+script = ExtResource("4_slot")
+slot_label = "Collision"
+behavior = NodePath("../../../Behaviors/Collision")
+
+[node name="MovementSlot" type="Node" parent="Inspectable/Slots" node_paths=PackedStringArray("behavior")]
+script = ExtResource("4_slot")
+slot_label = "Movement"
+behavior = NodePath("../../../Behaviors/Oscillate")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BehaviorPackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/behavior_pack_data.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/resources/question_data.gd" id="2_question"]
+[ext_resource type="Script" path="res://scripts/resources/block_data.gd" id="3_block"]
+[ext_resource type="Resource" path="res://data/blocks/input_read.tres" id="10_input_read"]
+[ext_resource type="Resource" path="res://data/blocks/jump.tres" id="11_jump"]
+[ext_resource type="PackedScene" path="res://scenes/challenges/sandbox_movement.tscn" id="4_challenge"]
+
+[sub_resource type="Resource" id="Resource_question"]
+script = ExtResource("2_question")
+prompt = "The Player doesn't react at all when you press A or D. Which pack should we use?"
+choices = PackedStringArray("Movement", "Physics", "Map", "String")
+correct_index = 0
+hint = "Movement blocks decide how an entity travels: walking, jumping, patrolling. Try switching blocks on the dummy and watch what makes it travel to the goal."
+
+[resource]
+script = ExtResource("1_pack")
+id = &"pack_movement"
+title = "Movement Pack"
+blocks = Array[ExtResource("3_block")]([ExtResource("10_input_read"), ExtResource("11_jump")])
+copies_per_block = 1
+question = SubResource("Resource_question")
+challenge_scene = ExtResource("4_challenge")
