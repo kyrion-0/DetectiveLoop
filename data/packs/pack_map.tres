@@ -1,14 +1,13 @@
-[gd_resource type="Resource" script_class="BehaviorPackData" format=3]
+[gd_resource type="Resource" script_class="BehaviorPackData" format=3 uid="uid://gbj64f47gbdp"]
 
-[ext_resource type="Script" path="res://scripts/resources/behavior_pack_data.gd" id="1_pack"]
-[ext_resource type="Script" path="res://scripts/resources/question_data.gd" id="2_question"]
-[ext_resource type="Script" path="res://scripts/resources/block_data.gd" id="3_block"]
+[ext_resource type="Script" uid="uid://u02r4ncgxbbs" path="res://scripts/resources/behavior_pack_data.gd" id="1_pack"]
+[ext_resource type="Script" uid="uid://s663kiv07w8h" path="res://scripts/resources/question_data.gd" id="2_question"]
+[ext_resource type="Script" uid="uid://corpmiriuwuaj" path="res://scripts/resources/block_data.gd" id="3_block"]
 [ext_resource type="Resource" path="res://data/blocks/camera_follow.tres" id="10_camera_follow"]
 
 [sub_resource type="Resource" id="Resource_question"]
 script = ExtResource("2_question")
 prompt = "The camera stays still while the Player walks off the edge of the screen. Which pack should we use?"
-choices = PackedStringArray("Movement", "Collision", "Map", "Logic")
 correct_index = 2
 hint = "Map blocks control the stage itself: what the camera shows and how the world is laid out, not the Player's body."
 
@@ -17,5 +16,4 @@ script = ExtResource("1_pack")
 id = &"pack_map"
 title = "Map Pack"
 blocks = Array[ExtResource("3_block")]([ExtResource("10_camera_follow")])
-copies_per_block = 1
 question = SubResource("Resource_question")

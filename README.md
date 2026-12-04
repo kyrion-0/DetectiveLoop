@@ -23,6 +23,26 @@ stage, change **Start Stage Index**.
 | Esc | Close the Inspect panel |
 | F1 / F2 / F5 | Debug builds only: claim all packs in stage / +1 Undo / restart stage |
 
+### Playing and debugging on a phone
+
+The `TouchControls` autoload (`scenes/ui/touch_controls/`) shows on-screen buttons
+on any touchscreen device, e.g. when running the game from the Godot Android editor.
+They appear only while a stage is being played and no panel is open.
+
+| Button | Same as |
+|---|---|
+| ◀ ▶ (hold, slide between them) | A / D |
+| JUMP | Space |
+| INSPECT, then tap a target | Right-click on it (empty space = Stage) |
+| PLAYER | Tab |
+| F1 / F2 / F5 (top right, debug builds only) | The debug keys |
+| Android Back | Cancel INSPECT aim, otherwise Esc (close panel) |
+
+Several fingers work at once (move + jump). The Back button no longer quits the
+game (`application/config/quit_on_go_back = false`). To try the buttons on desktop,
+tick **Force Show On Desktop** on `touch_controls.tscn`: mouse clicks then act as
+touches. **Button Scale** makes the buttons bigger on small screens.
+
 ## Folder layout
 
 ```

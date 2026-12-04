@@ -15,6 +15,9 @@ signal player_hurt(player: Node)
 signal player_fell(player: Node)
 signal stage_exit_reached(exit: Node)
 
+## Touch controls: inspect whatever is at this viewport position (= right-click there).
+signal touch_inspect_requested(screen_position: Vector2)
+
 ## kind: Toast.Kind (INFO, GOOD, BAD)
 signal toast_requested(text: String, kind: int)
 

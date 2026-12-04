@@ -23,6 +23,7 @@ func _ready() -> void:
 	inspect_panel.test_requested.connect(_on_test_requested)
 	inspect_panel.undo_requested.connect(_on_undo_requested)
 	inspect_panel.closed.connect(_on_panel_closed)
+	Events.touch_inspect_requested.connect(_on_touch_inspect_requested)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -56,8 +57,13 @@ func inspect(target: Inspectable) -> void:
 
 ## Inspectable under the mouse. With allow_fallback, empty space returns the stage.
 func pick_at_mouse(allow_fallback: bool) -> Inspectable:
+	return pick_at(stage.get_global_mouse_position(), allow_fallback)
+
+
+## Inspectable at a world position. With allow_fallback, empty space returns the stage.
+func pick_at(world_position: Vector2, allow_fallback: bool) -> Inspectable:
 	var query := PhysicsPointQueryParameters2D.new()
-	query.position = stage.get_global_mouse_position()
+	query.position = world_position
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 	query.collision_mask = Inspectable.INSPECT_LAYER
@@ -75,6 +81,13 @@ func pick_at_mouse(allow_fallback: bool) -> Inspectable:
 
 func _can_inspect() -> bool:
 	return stage != null and is_instance_valid(stage) and not main.is_modal() and not _busy
+
+
+## TouchControls: a tap in Inspect mode, in viewport coordinates.
+func _on_touch_inspect_requested(screen_position: Vector2) -> void:
+	if not _can_inspect():
+		return
+	inspect(pick_at(stage.get_canvas_transform().affine_inverse() * screen_position, true))
 
 
 func _on_panel_closed() -> void:

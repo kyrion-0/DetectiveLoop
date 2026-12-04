@@ -13,6 +13,7 @@ config_version=5
 config/name="Back to Basic"
 config/description="Puzzle platformer prototype: repair a broken game with logic blocks."
 run/main_scene="res://scenes/main/main.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -20,6 +21,7 @@ config/icon="res://icon.svg"
 
 Events="*res://autoload/events.gd"
 GameState="*res://autoload/game_state.gd"
+TouchControls="*res://scenes/ui/touch_controls/touch_controls.tscn"
 
 [display]
 

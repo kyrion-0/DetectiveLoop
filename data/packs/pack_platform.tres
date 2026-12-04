@@ -1,15 +1,14 @@
-[gd_resource type="Resource" script_class="BehaviorPackData" format=3]
+[gd_resource type="Resource" script_class="BehaviorPackData" format=3 uid="uid://dt6y0jwfh6ryj"]
 
-[ext_resource type="Script" path="res://scripts/resources/behavior_pack_data.gd" id="1_pack"]
-[ext_resource type="Script" path="res://scripts/resources/question_data.gd" id="2_question"]
-[ext_resource type="Script" path="res://scripts/resources/block_data.gd" id="3_block"]
-[ext_resource type="Resource" path="res://data/blocks/oscillate.tres" id="10_oscillate"]
+[ext_resource type="Script" uid="uid://u02r4ncgxbbs" path="res://scripts/resources/behavior_pack_data.gd" id="1_pack"]
+[ext_resource type="Script" uid="uid://s663kiv07w8h" path="res://scripts/resources/question_data.gd" id="2_question"]
+[ext_resource type="Script" uid="uid://corpmiriuwuaj" path="res://scripts/resources/block_data.gd" id="3_block"]
 [ext_resource type="PackedScene" path="res://scenes/challenges/sandbox_movement.tscn" id="4_challenge"]
+[ext_resource type="Resource" path="res://data/blocks/oscillate.tres" id="10_oscillate"]
 
 [sub_resource type="Resource" id="Resource_question"]
 script = ExtResource("2_question")
 prompt = "A platform should glide back and forth over the gap so you can ride it. Which pack should we use?"
-choices = PackedStringArray("String", "Map", "Collision", "Movement")
 correct_index = 3
 hint = "Movement blocks are not only for characters: anything that travels on its own, like a moving platform, needs one."
 
@@ -18,6 +17,5 @@ script = ExtResource("1_pack")
 id = &"pack_platform"
 title = "Platform Pack"
 blocks = Array[ExtResource("3_block")]([ExtResource("10_oscillate")])
-copies_per_block = 1
 question = SubResource("Resource_question")
 challenge_scene = ExtResource("4_challenge")
